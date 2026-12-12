@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --color-obsidian: #0b0810;
+  --color-velvet: #171022;
+  --color-hotpink: #ff2e93;
+  --color-barbie: #ff6ec7;
+  --color-blush: #ffc2e2;
+  --color-lilac: #e9b8ff;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0b0810;
+  --bg-glass: rgba(23, 16, 34, 0.82);
+  --border-pink: rgba(255, 77, 166, 0.28);
+  --text-primary: #fff5fa;
+  --text-secondary: #c9a9be;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 46, 147, 0.24), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(233, 184, 255, 0.14), transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(255, 110, 199, 0.16), transparent 45%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.glass-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-pink);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 10px 35px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 194, 226, 0.12);
+}
+
+.kawaii-glow {
+  box-shadow:
+    0 0 24px rgba(255, 46, 147, 0.42),
+    0 8px 20px -6px rgba(255, 110, 199, 0.35);
+}
+
+.pink-gradient-btn {
+  background: linear-gradient(135deg, #ff2e93 0%, #ff6ec7 100%);
+  box-shadow:
+    0 0 20px rgba(255, 46, 147, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.pink-gradient-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 28px rgba(255, 46, 147, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 0.85s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes float-sparkle {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-3px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.sparkle-pulse {
+  animation: float-sparkle 2.4s ease-in-out infinite;
+}
